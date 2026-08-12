@@ -1,96 +1,119 @@
 import { useState } from "react";
 
-function HeroForm({ onAddHero }){
+function HeroForm({ onAddHero }) {
 
-    const [nome,setNome] = useState("");
-    const [classe,setClasse] = useState("Guerreiro");
+    const [nome, setNome] = useState("");
+    const [classe, setClasse] = useState("Guerreiro");
 
-    const [forca,setForca] = useState(10);
-    const [destreza,setDestreza] = useState(10);
-    const [sabedoria,setSabedoria] = useState(10);
-    const [resistencia,setResistencia] = useState(10);
+    const [forca, setForca] = useState(10);
+    const [destreza, setDestreza] = useState(10);
+    const [sabedoria, setSabedoria] = useState(10);
+    const [resistencia, setResistencia] = useState(10);
 
-    function handleSubmit(e){
+    function handleSubmit(event) {
 
-        e.preventDefault();
+        event.preventDefault();
 
-        onAddHero({
+        if (!nome.trim()) {
+            alert("Digite o nome do herói.");
+            return;
+        }
 
+        const novoHeroi = {
             nome,
             classe,
             forca,
             destreza,
             sabedoria,
             resistencia
+        };
 
-        });
+        onAddHero(novoHeroi);
 
         setNome("");
         setClasse("Guerreiro");
-
         setForca(10);
         setDestreza(10);
         setSabedoria(10);
         setResistencia(10);
-
     }
 
-    return(
+    return (
+        <form className="hero-form" onSubmit={handleSubmit}>
 
-        <form onSubmit={handleSubmit}>
+            <h2>⚔️ Criar Herói</h2>
+
+            <label>
+                Nome
+            </label>
 
             <input
-                placeholder="Nome"
+                type="text"
+                placeholder="Ex: Arthur"
                 value={nome}
-                onChange={(e)=>setNome(e.target.value)}
+                onChange={(event) => setNome(event.target.value)}
             />
+
+            <label>
+                Classe
+            </label>
 
             <select
                 value={classe}
-                onChange={(e)=>setClasse(e.target.value)}
+                onChange={(event) => setClasse(event.target.value)}
             >
-
                 <option>Guerreiro</option>
                 <option>Mago</option>
                 <option>Arqueiro</option>
                 <option>Ladino</option>
-
             </select>
+
+            <label>
+                Força
+            </label>
 
             <input
                 type="number"
                 value={forca}
-                onChange={(e)=>setForca(Number(e.target.value))}
+                onChange={(event) => setForca(Number(event.target.value))}
             />
+
+            <label>
+                Destreza
+            </label>
 
             <input
                 type="number"
                 value={destreza}
-                onChange={(e)=>setDestreza(Number(e.target.value))}
+                onChange={(event) => setDestreza(Number(event.target.value))}
             />
+
+            <label>
+                Sabedoria
+            </label>
 
             <input
                 type="number"
                 value={sabedoria}
-                onChange={(e)=>setSabedoria(Number(e.target.value))}
+                onChange={(event) => setSabedoria(Number(event.target.value))}
             />
+
+            <label>
+                Resistência
+            </label>
 
             <input
                 type="number"
                 value={resistencia}
-                onChange={(e)=>setResistencia(Number(e.target.value))}
+                onChange={(event) => setResistencia(Number(event.target.value))}
             />
 
-            <button>
-
+            <button type="submit">
                 Adicionar Herói
-
             </button>
 
         </form>
-
     );
-
 }
 
 export default HeroForm;

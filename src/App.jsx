@@ -1,28 +1,74 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Header from "./components/Header";
 import HeroForm from "./components/HeroForm";
 import HeroList from "./components/HeroList";
+import GuildStatus from "./components/GuildStatus";
+import Exploration from "./components/Exploration";
 
 function App() {
 
-    const [heroes, setHeroes] = useState([]);
+    const [heroes, setHeroes] = useState(() => {
 
-    function addHero(hero){
+        const savedHeroes = localStorage.getItem("heroes");
 
-        const id = heroes.length + 1;
+        return savedHeroes
+            ? JSON.parse(savedHeroes)
+            : [];
+
+    });
+
+    const [guildData, setGuildData] = useState(() => {
+
+        const savedGuild = localStorage.getItem("guildData");
+
+        return savedGuild
+            ? JSON.parse(savedGuild)
+            : {
+                gold: 100,
+                missions: 0,
+                inventory: []
+            };
+
+    });
+
+    useEffect(() => {
+
+        localStorage.setItem(
+            "heroes",
+            JSON.stringify(heroes)
+        );
+
+    }, [heroes]);
+
+    useEffect(() => {
+
+        localStorage.setItem(
+            "guildData",
+            JSON.stringify(guildData)
+        );
+
+    }, [guildData]);
+
+    function addHero(hero) {
+
+        const nextId =
+            heroes.length > 0
+                ? Math.max(...heroes.map(hero => hero.id)) + 1
+                : 1;
+
+        const newHero = {
+            id: nextId,
+            ...hero
+        };
 
         setHeroes([
             ...heroes,
-            {
-                id,
-                ...hero
-            }
+            newHero
         ]);
-
     }
 
-    function deleteHero(id){
+    function deleteHero(id) {
 
         setHeroes(
             heroes.filter(hero => hero.id !== id)
@@ -30,11 +76,31 @@ function App() {
 
     }
 
+    function completeMission(reward) {
+
+        setGuildData(prevGuild => ({
+
+            ...prevGuild,
+
+            gold:
+                prevGuild.gold + reward.gold,
+
+            missions:
+                prevGuild.missions + 1
+
+        }));
+
+    }
+
     return (
 
-        <>
+        <main>
 
             <Header />
+
+            <GuildStatus
+                guildData={guildData}
+            />
 
             <HeroForm
                 onAddHero={addHero}
@@ -45,10 +111,12 @@ function App() {
                 onDeleteHero={deleteHero}
             />
 
-        </>
+            <Exploration
+                onMissionComplete={completeMission}
+            />
 
+        </main>
     );
-
 }
 
 export default App;

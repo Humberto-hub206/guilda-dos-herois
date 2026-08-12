@@ -1,57 +1,49 @@
-function HeroCard({ hero, onDeleteHero }){
+function HeroCard({ hero, onDeleteHero }) {
 
-    return(
-
-        <article>
+    return (
+        <article className="hero-card">
 
             <h2>
-
-                #{String(hero.id).padStart(3,"0")} - {hero.nome}
-
+                #{String(hero.id).padStart(3, "0")} - {hero.nome}
             </h2>
 
-            <p>
-
-                Classe: {hero.classe}
-
+            <p className="hero-class">
+                {hero.classe}
             </p>
 
-            <p>
+            <div className="attributes">
 
-                Força: {hero.forca}
+                <div>
+                    <strong>FOR</strong>
+                    <span>{hero.forca}</span>
+                </div>
 
-            </p>
+                <div>
+                    <strong>DES</strong>
+                    <span>{hero.destreza}</span>
+                </div>
 
-            <p>
+                <div>
+                    <strong>SAB</strong>
+                    <span>{hero.sabedoria}</span>
+                </div>
 
-                Destreza: {hero.destreza}
+                <div>
+                    <strong>RES</strong>
+                    <span>{hero.resistencia}</span>
+                </div>
 
-            </p>
-
-            <p>
-
-                Sabedoria: {hero.sabedoria}
-
-            </p>
-
-            <p>
-
-                Resistência: {hero.resistencia}
-
-            </p>
+            </div>
 
             <button
-                onClick={()=>onDeleteHero(hero.id)}
+                className="delete-button"
+                onClick={() => onDeleteHero(hero.id)}
             >
-
                 Excluir
-
             </button>
 
         </article>
-
     );
-
 }
 
 export default HeroCard;

@@ -1,71 +1,388 @@
-*{
-
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-
-    font-family:Arial, Helvetica, sans-serif;
-    background:#202124;
-    color:white;
-    padding:30px;
-
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #18181b;
+    color: #f4f4f5;
+    min-height: 100vh;
 }
 
-header{
-
-    text-align:center;
-    margin-bottom:30px;
-
-}
-
-form{
-
-    display:grid;
-    gap:10px;
-
-    max-width:500px;
-
-    margin:auto;
-
-}
-
+button,
 input,
-select,
-button{
-
-    padding:10px;
-    font-size:16px;
-
+select {
+    font: inherit;
 }
 
-button{
-
-    cursor:pointer;
-
+button {
+    cursor: pointer;
 }
 
-section{
+/* HEADER */
 
-    margin-top:40px;
-
-    display:grid;
-
-    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
-
-    gap:20px;
-
+.header {
+    text-align: center;
+    padding: 40px 20px 25px;
 }
 
-article{
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
 
-    background:#2b2b2b;
+.header p {
+    color: #a1a1aa;
+}
 
-    padding:20px;
+/* STATUS */
 
-    border-radius:10px;
+.guild-status {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto 30px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.status-card {
+    background: #27272a;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-card > span {
+    font-size: 30px;
+}
+
+.status-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.status-card small {
+    color: #a1a1aa;
+}
+
+.status-card strong {
+    font-size: 22px;
+}
+
+/* FORM */
+
+.hero-form {
+    width: 90%;
+    max-width: 500px;
+
+    margin: 0 auto 40px;
+
+    background: #27272a;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.hero-form h2 {
+    margin-bottom: 10px;
+}
+
+.hero-form label {
+    margin-top: 5px;
+
+    font-size: 14px;
+
+    color: #a1a1aa;
+}
+
+.hero-form input,
+.hero-form select {
+    padding: 11px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #3f3f46;
+
+    color: white;
+}
+
+.hero-form button {
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #7c3aed;
+
+    color: white;
+
+    font-weight: bold;
+}
+
+.hero-form button:hover {
+    background: #6d28d9;
+}
+
+/* HEROES */
+
+.hero-section {
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 0 auto 40px;
+}
+
+.hero-section > h2 {
+    margin-bottom: 20px;
+}
+
+.hero-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(230px, 1fr));
+
+    gap: 20px;
+}
+
+.hero-card {
+    background: #27272a;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    border: 1px solid #3f3f46;
+}
+
+.hero-card h2 {
+    margin-bottom: 5px;
+}
+
+.hero-class {
+    color: #a78bfa;
+
+    margin-bottom: 20px;
+}
+
+.attributes {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.attributes div {
+    background: #18181b;
+
+    padding: 10px;
+
+    border-radius: 7px;
+
+    display: flex;
+
+    justify-content: space-between;
+}
+
+.attributes strong {
+    color: #a1a1aa;
+}
+
+.delete-button {
+    width: 100%;
+
+    padding: 9px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #7f1d1d;
+
+    color: white;
+}
+
+.delete-button:hover {
+    background: #991b1b;
+}
+
+.empty-message {
+    color: #71717a;
+}
+
+/* EXPLORATION */
+
+.exploration {
+    width: 90%;
+    max-width: 700px;
+
+    margin: 0 auto 50px;
+
+    text-align: center;
+
+    background: #27272a;
+
+    padding: 30px;
+
+    border-radius: 12px;
+}
+
+.exploration h2 {
+    margin-bottom: 10px;
+}
+
+.exploration > p {
+    color: #a1a1aa;
+
+    margin-bottom: 20px;
+}
+
+.explore-button {
+    padding: 14px 30px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #dc2626;
+
+    color: white;
+
+    font-weight: bold;
+
+    font-size: 17px;
+}
+
+.explore-button:hover {
+    background: #b91c1c;
+}
+
+.explore-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+/* EVENT */
+
+.event-card {
+    margin-top: 30px;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    background: #18181b;
+
+    border: 1px solid #3f3f46;
+}
+
+.event-icon {
+    font-size: 50px;
+
+    display: block;
+
+    margin-bottom: 15px;
+}
+
+.event-card h2 {
+    margin-bottom: 10px;
+}
+
+.event-card h3 {
+    font-size: 28px;
+
+    margin-bottom: 20px;
+}
+
+.monster-info {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+.monster-info p {
+    background: #27272a;
+
+    padding: 10px;
+
+    border-radius: 6px;
+}
+
+.event-description {
+    color: #a1a1aa;
+}
+
+.treasure-event strong {
+    display: block;
+
+    margin-top: 20px;
+
+    font-size: 25px;
+
+    color: #facc15;
+}
+
+.close-event-button {
+    margin-top: 20px;
+
+    padding: 10px 20px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #52525b;
+
+    color: white;
+}
+
+/* ERROR */
+
+.error-message {
+    color: #f87171;
+
+    margin-top: 20px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .guild-status {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
 
 }

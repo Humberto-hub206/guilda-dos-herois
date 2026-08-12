@@ -1,29 +1,38 @@
 import HeroCard from "./HeroCard";
 
-function HeroList({ heroes, onDeleteHero }){
+function HeroList({ heroes, onDeleteHero }) {
 
-    return(
+    return (
+        <section className="hero-section">
 
-        <section>
+            <h2>🏰 Sua Guilda</h2>
 
-            {
+            {heroes.length === 0 ? (
 
-                heroes.map(hero => (
+                <p className="empty-message">
+                    Sua guilda ainda não possui heróis.
+                </p>
 
-                    <HeroCard
-                        key={hero.id}
-                        hero={hero}
-                        onDeleteHero={onDeleteHero}
-                    />
+            ) : (
 
-                ))
+                <div className="hero-list">
 
-            }
+                    {heroes.map((hero) => (
+
+                        <HeroCard
+                            key={hero.id}
+                            hero={hero}
+                            onDeleteHero={onDeleteHero}
+                        />
+
+                    ))}
+
+                </div>
+
+            )}
 
         </section>
-
     );
-
 }
 
 export default HeroList;
